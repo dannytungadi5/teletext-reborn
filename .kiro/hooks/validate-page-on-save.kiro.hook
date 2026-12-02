@@ -1,0 +1,7 @@
+{
+  "name": "validate-page-on-save",
+  "description": "Setelah file halaman/API berubah, jalankan validasi ukuran dan grid lewat MCP teletext-pages.",
+  "trigger": { "type": "fileSave", "patterns": ["public/app.js", "src/api.js"] },
+  "action": { "type": "mcpTool", "server": "teletext-pages", "tool": "validate_page", "arguments": { "number": 110 } },
+  "enabled": true
+}
