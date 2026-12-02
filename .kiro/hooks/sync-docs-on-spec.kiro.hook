@@ -1,0 +1,7 @@
+{
+  "name": "sync-docs-on-spec",
+  "description": "Bila spec berubah, perbarui README dan docs/kiro-usage.md agar tetap sinkron.",
+  "trigger": { "type": "fileSave", "patterns": [".kiro/specs/**/*.md"] },
+  "action": { "type": "agentPrompt", "prompt": "Sinkronkan README.md dan docs/kiro-usage.md dengan perubahan spec terbaru." },
+  "enabled": true
+}
