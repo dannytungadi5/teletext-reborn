@@ -1,0 +1,7 @@
+{
+  "name": "check-grid-40x25",
+  "description": "Saat template renderer berubah, minta agent memeriksa semua baris <= 40 kolom dan <= 25 baris.",
+  "trigger": { "type": "fileSave", "patterns": ["public/app.js", "public/teletext.css"] },
+  "action": { "type": "agentPrompt", "prompt": "Periksa render(): setiap baris maksimal 40 kolom dan total 25 baris. Laporkan pelanggaran." },
+  "enabled": true
+}
