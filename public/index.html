@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Teletext Reborn</title>
+<meta name="description" content="Teletext 1980-an hidup lagi: gempa BMKG, cuaca, jadwal salat, kurs dan berita dalam halaman teks di bawah 20 KB, tetap jalan di sinyal 2G.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23000'/><rect x='2' y='3' width='12' height='2' fill='%23ff0'/><rect x='2' y='7' width='8' height='2' fill='%230ff'/><rect x='2' y='11' width='10' height='2' fill='%230f0'/></svg>">
+<link rel="stylesheet" href="teletext.css">
+</head>
+<body>
+<div id="tv">
+  <div id="screen" role="main" aria-live="polite" aria-label="Teletext Reborn"></div>
+  <div id="scan"></div>
+</div>
+<div id="bar">
+  <input id="num" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="100-899" aria-label="Nomor halaman">
+  <button data-k="r" style="--c:#f00" aria-label="Merah">●</button>
+  <button data-k="g" style="--c:#0f0" aria-label="Hijau">●</button>
+  <button data-k="y" style="--c:#ff0" aria-label="Kuning">●</button>
+  <button data-k="b" style="--c:#00f" aria-label="Biru">●</button>
+  <button id="car" title="Mode siaran">▶</button>
+  <button id="big" title="Huruf besar">A+</button>
+  <button id="scn" title="Scanline">▤</button>
+</div>
+<p id="hint">Ketik 3 angka: <b>100</b> indeks · <b>110</b> gempa · <b>130</b> cuaca · <b>200</b> berita · <b>300</b> kurs · <b>400</b> salat · <b>800</b> tentang</p>
+<script src="app.js"></script>
+</body>
+</html>
