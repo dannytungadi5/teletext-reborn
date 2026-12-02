@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "teletext-pages": {
+      "command": "node",
+      "args": ["mcp/teletext-pages.js"],
+      "env": { "TTX_BASE": "http://localhost:8788" },
+      "disabled": false,
+      "autoApprove": ["list_pages", "validate_page"]
+    }
+  }
+}
