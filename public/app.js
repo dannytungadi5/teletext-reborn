@@ -28,6 +28,15 @@ const row=(...spans)=>spans;
 const empty=()=>[];
 function line(t,c="w"){return row(span(pad(t),c))}
 function kv(l,v,c1="c",c2="w"){return row(span(pad(l,14),c1),span(pad(v,26),c2))}
+function wrap(t,c="w",maxLines=3){
+  const words=String(t??"").split(/\s+/).filter(Boolean);
+  const ls=[];let cur="";
+  for(const w of words){const nx=cur?cur+" "+w:w;if(nx.length>COLS){ls.push(cur);cur=w}else cur=nx}
+  if(cur)ls.push(cur);
+  if(!ls.length)ls.push("-");
+  if(ls.length>maxLines){ls.length=maxLines;ls[maxLines-1]=ls[maxLines-1].slice(0,COLS-2)+"…"}
+  return ls.map(l=>line(l,c));
+}
 function bar(val,max,w=24,c="g"){
   const n=Math.max(1,Math.round(w*Math.min(val,max)/max));
   return row(span("█".repeat(n),c),span(" "+val,"y"));
@@ -69,15 +78,15 @@ const PAGES={
     kv("Kedalaman",g.Kedalaman),
     empty(),
     line("WILAYAH:","c"),
-    line(g.Wilayah),
+    ...wrap(g.Wilayah,"w",2),
     empty(),
     line("SKALA","c"),
     bar(parseFloat(g.Magnitude),7,26,parseFloat(g.Magnitude)>=5?"r":"g"),
     empty(),
     line("POTENSI:","c"),
-    line(g.Potensi||"-",/tsunami/i.test(g.Potensi||"")&&!/tidak/i.test(g.Potensi||"")?"r":"y"),
+    ...wrap(g.Potensi||"-",/tsunami/i.test(g.Potensi||"")&&!/tidak/i.test(g.Potensi||"")?"r":"y",2),
   ];
-  if(g.Dirasakan)rows.push(empty(),line("DIRASAKAN:","c"),line(g.Dirasakan,"y"));
+  if(g.Dirasakan)rows.push(empty(),line("DIRASAKAN:","c"),...wrap(g.Dirasakan,"y",2));
   rows.push(empty(),line("Bukan peringatan resmi. Sumber: BMKG.","b"));
   return{title:"GEMPA TERBARU",rows,flash:ts,fastext:{r:100,g:120,y:130,b:800},src:"BMKG data.bmkg.go.id",d};
 },
@@ -193,8 +202,8 @@ function quakeDetail(i){
       kv("Magnitudo",g.Magnitude+" SR"),
       kv("Kedalaman",g.Kedalaman||"-"),
       kv("Koordinat",(g.Lintang||"")+" "+(g.Bujur||"")),
-      empty(),line("WILAYAH:","c"),line(g.Wilayah),empty(),
-      line("DIRASAKAN:","c"),line(g.Dirasakan||"-","y"),
+      empty(),line("WILAYAH:","c"),...wrap(g.Wilayah,"w",2),empty(),
+      line("DIRASAKAN:","c"),...wrap(g.Dirasakan||"-","y",3),
       empty(),line("Bukan peringatan resmi. Sumber: BMKG.","b"),
     ];
     return{title:"GEMPA "+(121+i),rows,fastext:{r:120,g:110,y:130,b:100},src:"BMKG data.bmkg.go.id",d};
